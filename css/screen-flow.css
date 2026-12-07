@@ -1,0 +1,26 @@
+/* screen-flow.css -- Title / mode / setup / difficulty screen layout.
+ * Moved as-is from the original index.html (lines 174-197). */
+/* ===== SCREEN FLOW ===== */
+.scr{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:20;background:radial-gradient(circle at 50% 40%,#1c2128,#0b0d10);pointer-events:auto}
+#title-screen{justify-content:flex-start;background:#000}
+#title-art{position:absolute;inset:0;width:100%;height:100%}
+.title-box{position:relative;margin-left:8vw;display:flex;flex-direction:column;gap:12px;width:min(340px,80vw)}
+.logo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(40px,7vw,84px);letter-spacing:8px;color:#fff;text-shadow:0 0 30px rgba(232,137,43,.6),0 4px 0 #8a4a10;line-height:1}
+.tag{font-family:'Barlow Condensed',sans-serif;letter-spacing:12px;color:#f0b366;font-size:16px;margin:0 0 26px 4px}
+.stack{display:flex;flex-direction:column;gap:12px;width:min(360px,88vw);padding:26px;background:rgba(24,28,33,.95);border:1px solid #3a4048;border-top:3px solid #e8892b}
+.stack.wide{width:min(520px,92vw)}
+.stack h3{margin:0 0 6px;font-family:'Barlow Condensed',sans-serif;letter-spacing:5px;color:#e8892b;font-size:18px}
+.stack label{color:#8d949c;font-size:12px;letter-spacing:3px;margin-top:6px}
+.tbtn{padding:13px 18px;font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:700;letter-spacing:5px;color:#e5e7eb;background:rgba(30,35,41,.92);border:1px solid #4a525b;cursor:pointer;text-align:center;border-radius:0}
+.tbtn:hover{border-color:#e8892b;color:#fff;background:rgba(60,44,28,.95)}
+.tbtn.big{font-size:26px;padding:15px;background:linear-gradient(#f39a3a,#d9731a 55%,#b85a10);color:#1a0f05;border-color:#ffc27a}
+.tbtn.big:hover{filter:brightness(1.1)}
+.tbtn.ghost{font-size:15px;padding:10px;color:#9aa1a9}
+.tbtn.dis{opacity:.45;cursor:not-allowed}.tbtn small{display:block;font-size:11px;letter-spacing:3px;color:#8d949c;margin-top:2px}
+.navrow{display:flex;gap:10px;margin-top:14px}.navrow .tbtn{flex:1}.navrow .big{flex:2}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dcard{padding:14px;border:1px solid #3a4048;border-left:4px solid #3a4048;background:#20252b;cursor:pointer;text-align:left}
+.dcard b{display:block;font-size:20px;letter-spacing:3px;color:#fff}.dcard span{font-size:13px;color:#8d949c}
+.dcard.act{border-left-color:#e8892b;background:linear-gradient(90deg,#3b2f22,#23282e)}
+#right-panel{justify-content:space-between}
+

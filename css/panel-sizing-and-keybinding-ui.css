@@ -1,0 +1,11 @@
+/* panel-sizing-and-keybinding-ui.css -- Panel widths, hide-panels, settings modal size, key-binding rows, focus outline.
+ * Moved as-is from the original index.html (lines 198-206). */
+/* ===== v15 ===== */
+#left-panel{width:300px!important}#right-panel{width:220px!important}
+.panel{background:rgba(22,26,31,.8)!important}
+#menu.hidepan .panel{display:none}
+#settings-modal .modal-card{max-height:92vh;overflow:auto;max-width:560px}
+.kbrow{display:flex;justify-content:space-between;align-items:center;padding:3px 0;border-bottom:1px solid #2c3137;font-size:14px}
+.kbbtn{min-width:96px;background:#16191d;border:1px solid #3a4048;color:#f0b366;padding:3px 8px;cursor:pointer;font-family:'Share Tech Mono',monospace;font-size:12px}
+*:focus-visible{outline:2px solid #e8892b!important;outline-offset:2px}
+.p-card:focus-visible,.dcard:focus-visible{background:rgba(232,137,43,.18)!important}

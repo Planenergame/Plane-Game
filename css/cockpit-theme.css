@@ -1,0 +1,22 @@
+/* cockpit-theme.css -- Cockpit-style theme overrides (fonts, colours, buttons).
+ * Moved as-is from the original index.html (lines 124-143). */
+/* ===== COCKPIT-STYLE UI THEME ===== */
+body{font-family:'Barlow Condensed','Segoe UI',system-ui,sans-serif;letter-spacing:.4px;font-size:15px}
+#menu{background:linear-gradient(rgba(2,8,18,.5),rgba(1,5,12,.88)),repeating-linear-gradient(0deg,rgba(0,240,255,.05) 0 1px,transparent 1px 4px)}
+.panel{border-radius:0;border:1px solid rgba(0,240,255,.32);background:linear-gradient(160deg,rgba(5,16,30,.93),rgba(2,8,18,.95));clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px));box-shadow:none;position:relative}
+.panel::before{content:'';position:absolute;left:0;top:0;width:46px;height:46px;border-top:3px solid var(--cyan);border-left:3px solid var(--cyan);pointer-events:none}
+.panel::after{content:'';position:absolute;right:0;bottom:0;width:46px;height:46px;border-bottom:3px solid var(--ac);border-right:3px solid var(--ac);pointer-events:none}
+.brand h1{font-family:'Barlow Condensed','Segoe UI',sans-serif;letter-spacing:4px;font-size:21px;font-weight:900}
+.badge,.icon-btn,.p-card,select,.picker-lbl,.btn-pri,.btn-sec,.btn-danger,.controls-box,.modal-card{border-radius:0!important}
+.badge{clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+h2{font-family:'Barlow Condensed','Segoe UI',sans-serif;font-size:10.5px;letter-spacing:3px;color:var(--ac);border-bottom:1px solid rgba(245,158,11,.4)}
+h2::before{content:'▸ ';color:var(--cyan)}
+.p-card{border-left:3px solid rgba(0,240,255,.5);background:linear-gradient(90deg,rgba(0,240,255,.07),rgba(8,18,34,.9))}
+.p-card.active{border-left-color:var(--ac);background:linear-gradient(90deg,rgba(245,158,11,.28),rgba(8,18,34,.9))}
+select{background:#07142a;border:1px solid rgba(0,240,255,.35);font-family:inherit;font-weight:600}
+#go{border-radius:0;font-family:'Barlow Condensed',sans-serif;letter-spacing:4px;clip-path:polygon(16px 0,100% 0,calc(100% - 16px) 100%,0 100%);background:linear-gradient(135deg,#fbbf24,#f59e0b 55%,#ea580c)}
+.controls-box{border:1px solid rgba(0,240,255,.25);border-left:3px solid var(--cyan);background:rgba(0,12,24,.7);font-size:13px}
+kbd{background:#06182e;border:1px solid var(--cyan);color:var(--cyan);border-radius:0}
+.modal-card{border:1px solid var(--cyan);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+#hangar-tag{border-radius:0;font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:2px}
+
