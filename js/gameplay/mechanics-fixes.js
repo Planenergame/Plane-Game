@@ -11,6 +11,10 @@
  *  (To use it with the old single-file index.html instead: put it next to that index.html and
  *  add  <script src="mechanics-fixes.js"></script>  right before </body>.)
  *
+ *  EXTENSION HOOKS (used by handling-and-balance.js, ignored when absent):
+ *    missile object: guide(ms,dt)  fuze (m)  armT (s)  onHit(ms,target,pos)  dmgGround
+ *    bomb object:    stepFn(b,dt)  dmg  boom
+ *
  *  EVERY fix can be switched off. Before this file loads (or from the console) set e.g.
  *       window.SKYDUEL_FIX_CONFIG = { airbrake:false, sweptBullets:false };
  *  or at runtime:  SKYDUEL_FIX.config.airbrake = false;   SKYDUEL_FIX.disable();
@@ -413,14 +417,19 @@
   }
 
   function updateMissiles(dt) {
+    const PH = window.SKYDUEL_PHYS;                       // handling-and-balance.js owns the new guided missiles
+    if (PH && PH.installed && PH.cfg.missiles && PH.updateMissiles) PH.updateMissiles(dt);
     for (let i = G.missiles.length - 1; i >= 0; i--) {
       const ms = G.missiles[i];
+      if (ms.pn) continue;
       ms.life -= dt;
       const pos = ms.m.position;
       puff(pos, 0.9, 0xe2e8f0, 0.45, _zero);
       _mA.copy(pos);
 
-      if (ms.tgt && ms.tgt.alive) {
+      ms.age = (ms.age || 0) + dt;
+      if (typeof ms.guide === 'function') ms.guide(ms, dt);          // HOOK: handling-and-balance.js supplies its own guidance
+      else if (ms.tgt && ms.tgt.alive) {
         const toTgt = ms.tgt.mesh.position.clone().sub(pos);
         const curDir = ms.vel.clone().normalize();
         const desDir = toTgt.normalize();
@@ -443,17 +452,20 @@
         for (const p of G.pl) {
           if (!p.alive || p === ms.own || p.team === ms.own.team) continue;
           const c = p.mesh.position;
-          const near = pos.distanceToSquared(c) < 225 || (CFG.sweptMissiles && segClosest(_mA, pos, c, _mHit) < 225);
+          const fz2 = (ms.fuze || 15) * (ms.fuze || 15);
+          if (ms.armT && ms.age < ms.armT) continue;                     // HOOK: missile not armed yet
+          const near = pos.distanceToSquared(c) < fz2 || (CFG.sweptMissiles && segClosest(_mA, pos, c, _mHit) < fz2);
           if (!near) continue;
           detonated = true;
           if (CFG.missileRespectsInvulnerability && p.invuln > 0) { boom(pos, 10); break; }
           boom(pos, 22);
-          kill(p, ms.own, 'missile');
+          if (typeof ms.onHit === 'function') ms.onHit(ms, p, pos);       // HOOK: graded warhead damage
+          else kill(p, ms.own, 'missile');
           break;
         }
       }
       if (detonated) {
-        if (hitGround && CFG.missilesDamageGroundTargets && G.tg.length) hitTarget(pos, CFG.missileGroundDamage, ms.own ? ms.own.team : -1);
+        if (hitGround && CFG.missilesDamageGroundTargets && G.tg.length) hitTarget(pos, ms.dmgGround || CFG.missileGroundDamage, ms.own ? ms.own.team : -1);
         if (pos.y <= H(pos.x, pos.z) + 2) boom(pos, 18);
         S.remove(ms.m);
         if (CFG.disposeProjectileResources) disposeObject(ms.m, false);
@@ -463,12 +475,15 @@
   }
 
   function updateBombs(dt) {
+    const PH = window.SKYDUEL_PHYS;                       // bombs with drag + per-type warheads
+    if (PH && PH.installed && PH.cfg.bombs && PH.updateBombs) return PH.updateBombs(dt);
     for (let i = G.bombs.length - 1; i >= 0; i--) {
       const b = G.bombs[i];
-      b.v.y -= 42 * dt; b.m.position.addScaledVector(b.v, dt);
+      if (typeof b.stepFn === 'function') b.stepFn(b, dt);              // HOOK: drag / per-bomb ballistics
+      else { b.v.y -= 42 * dt; b.m.position.addScaledVector(b.v, dt); }
       const q = b.m.position;
       if (q.y < H(q.x, q.z)) {
-        boom(q, 36); hitTarget(q, 120, b.own ? b.own.team : -1);
+        boom(q, b.boom || 36); hitTarget(q, b.dmg || 120, b.own ? b.own.team : -1);
         S.remove(b.m);
         if (CFG.disposeProjectileResources) disposeObject(b.m, true);   // geometry is the shared puff geometry
         G.bombs.splice(i, 1);
